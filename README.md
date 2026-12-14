@@ -124,6 +124,16 @@ In order to properly validate an agenda item exists in a publication, we need to
 > const validationResult = await validatePublication(publication, blueprint, example);
 > ```
 >
+> Fetching a document times out after 60 seconds by default, including reading the response
+> body: the request is aborted and fails with an error named `TimeoutError` (`e.name === 'TimeoutError'`), whose message
+> names the URL. Pass another timeout in milliseconds to change it. `validatePublication` fetches the LBLOD URIs a
+> publication refers to (bestuursorganen, bestuurseenheden) with the same default, and takes a timeout for each of those
+> requests too:
+> ```typescript
+> const publication: Bindings[] = await fetchDocument(NOTULEN_LINK, PROXY, { timeout: 30000 });
+> const validationResult = await validatePublication(publication, blueprint, example, undefined, { fetchTimeout: 30000 });
+> ```
+>
 > The `validatePublication` function returns an array of subjects. Each subject is structured as follows:
 > ```typescript
 > [key: number]: {

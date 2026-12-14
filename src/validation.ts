@@ -201,6 +201,9 @@ function parseSubject(
 /* function to validate a publication
   param:
   - publication: object to be validated
+  - options.fetchTimeout: maximum time in ms for each LBLOD URI that is fetched to enrich the publication, by
+    default that of fetchDocument (60s); a publication with N LBLOD URIs can take up to N times this timeout.
+    When one takes longer, the validation fails with an error named TimeoutError.
   returns:
   - contains a report of all missing requirements for a publication
 */
@@ -210,7 +213,7 @@ validatePublication(
   blueprint: Bindings[],
   example: DOMNode[],
   onProgress?: (message: string, progress: number) => void,
-  options?: { includeRdfReport?: boolean },
+  options?: { includeRdfReport?: boolean; fetchTimeout?: number },
 ): Promise<ValidatedPublication> {
   invalidPropertiesByMaturityLevel = {
     [MaturityLevel.Niveau0]: [],
@@ -222,7 +225,7 @@ validatePublication(
 
   if (onProgress) onProgress(`We starten het validatieproces`, 0);
 
-  const enrichedPublication = await enrichPublicationWithLblodUris(publication, onProgress);
+  const enrichedPublication = await enrichPublicationWithLblodUris(publication, onProgress, options?.fetchTimeout);
 
   const parsedPublication = await parsePublication(enrichedPublication);
   BLUEPRINT = blueprint;
@@ -252,12 +255,14 @@ validatePublication(
   param:
   - publication: publication to enrich
   - onProgress: optional progress callback
+  - fetchTimeout: timeout in ms for fetching each LBLOD URI, by default that of fetchDocument
   returns:
   - the enriched publication
 */
 async function enrichPublicationWithLblodUris(
   publication: Bindings[],
   onProgress?: (message: string, progress: number) => void,
+  fetchTimeout?: number,
 ): Promise<Bindings[]> {
   const enrichedPublication: Bindings[] = publication;
   const lblodUris: Bindings[] = await getLblodURIsFromBindings(publication);
@@ -268,7 +273,7 @@ async function enrichPublicationWithLblodUris(
   let currentUriCount = 0;
   for (const u of lblodUris) {
     const uri = u.get('id').value.split(/[?#]/)[0];
-    const dereferencedLblodUri = await fetchDocument(uri);
+    const dereferencedLblodUri = await fetchDocument(uri, undefined, { timeout: fetchTimeout });
     if(dereferencedLblodUri.length) enrichedPublication.push(BF.fromRecord({
       s: DF.namedNode(u.get('idWithHttp').value.split(/[?#]/)[0]),
       p: DF.namedNode('http://purl.org/dc/terms/source'),
@@ -304,7 +309,7 @@ async function enrichPublicationWithLblodUris(
         (urifromb.indexOf('bestuursorganen') !== -1 || urifromb.indexOf('bestuurseenheden') !== -1) &&
         retrievedUris.indexOf(urifromb) === -1
       ) {
-        const dereferencedBestuursOrgaanOrEenheidLblodUri = await fetchDocument(urifromb);
+        const dereferencedBestuursOrgaanOrEenheidLblodUri = await fetchDocument(urifromb, undefined, { timeout: fetchTimeout });
         if(dereferencedBestuursOrgaanOrEenheidLblodUri.length) enrichedPublication.push(BF.fromRecord({
           s: DF.namedNode(ufromb.get('idWithHttp').value.split(/[?#]/)[0]),
           p: DF.namedNode('http://purl.org/dc/terms/source'),
@@ -332,7 +337,7 @@ async function enrichPublicationWithLblodUris(
         for (const ufrombOrEenheid of lblodUrisFromBestuursorgaanOrEenheid) {
           const urifrombOrEenheid = ufrombOrEenheid.get('id').value.split(/[?#]/)[0];
           if (urifrombOrEenheid.indexOf('bestuurseenheden') !== -1 && retrievedUris.indexOf(urifrombOrEenheid) === -1) {
-            const dereferencedBestuursEenheidLblodUri = await fetchDocument(urifrombOrEenheid);
+            const dereferencedBestuursEenheidLblodUri = await fetchDocument(urifrombOrEenheid, undefined, { timeout: fetchTimeout });
             if(dereferencedBestuursEenheidLblodUri.length) enrichedPublication.push(BF.fromRecord({
               s: DF.namedNode(ufrombOrEenheid.get('idWithHttp').value.split(/[?#]/)[0]),
               p: DF.namedNode('http://purl.org/dc/terms/source'),
