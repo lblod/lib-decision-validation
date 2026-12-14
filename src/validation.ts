@@ -552,6 +552,12 @@ async function validateProperty(subject, propertyShape: Bindings[]): Promise<Val
     valid: false,
     sparqlValidationResults: [],
   };
+  // Only a named property shape has a URI that is stable across validations, a blank node label is not
+  const propertyShapeTerm = propertyShape[0]?.get('s');
+  if (propertyShapeTerm?.termType === 'NamedNode') {
+    validatedProperty.usedShape = propertyShapeTerm.value;
+    validatedProperty.shapeName = formatURI(propertyShapeTerm.value);
+  }
   propertyShape.forEach((p) => {
     switch (p.get('p')!.value) {
       case 'http://www.w3.org/ns/shacl#name': {
@@ -623,7 +629,6 @@ async function validateProperty(subject, propertyShape: Bindings[]): Promise<Val
   // (covers sh:minCount, sh:maxCount, sh:class, sh:datatype, sh:sparql declared on the property shape
   // itself — node-shape-level sh:sparql constraints are surfaced separately via sparqlValidationResults
   // below and intentionally do not affect this property's own valid flag)
-  const propertyShapeTerm = propertyShape[0]?.get('s');
   validatedProperty.valid = propertyShapeTerm
     ? isPropertyConform(SHACL_REPORT, subject.uri, validatedProperty.path, [propertyShapeTerm])
     : true;
