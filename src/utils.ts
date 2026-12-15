@@ -305,36 +305,37 @@ export async function getMandatarissenThatAreNotDereferenced(store: Store): Prom
   return res.map((b) => b.get('mandataris').value);
 }
 export async function calculateMaturityLevel(invalidPropertiesBymaturityLevel: { [key in MaturityLevel]: ValidatedProperty[] }, store: Store): Promise<MaturityLevelReport> {
-  let reachedMaturity: MaturityLevel = MaturityLevel.Niveau0;
-  let missingClassesLevel3 = [];
-  let invalidPropertiesOfLevel3: ValidatedProperty[] = [];
-  let missingOptionalPropertiesOfLevel3 = [];
-  let mandatarissenThatAreNotDereferenced = [];
+  // Every level is calculated, also when a lower level isn't reached, so each level report is always filled
 
   // LEVEL 1
   const missingClassesLevel1 = await getMissingClassesOfMaturityLevel(MaturityLevel.Niveau1, store);
-  const invalidPropertiesOfLevel1: ValidatedProperty[]= invalidPropertiesBymaturityLevel[MaturityLevel.Niveau1] ? invalidPropertiesBymaturityLevel[MaturityLevel.Niveau1] : [];
+  const invalidPropertiesOfLevel1: ValidatedProperty[] = invalidPropertiesBymaturityLevel[MaturityLevel.Niveau1] ?? [];
   // Check optional properties of level 1 are used (but not by every instance)
   const missingOptionalPropertiesOfLevel1 = await getMissingOptionalPropertiesOfMaturityLevel(MaturityLevel.Niveau1, store);
+  // LEVEL 2
+  const mandatarissenThatAreNotDereferenced = await getMandatarissenThatAreNotDereferenced(store);
+  // LEVEL 3
+  const missingClassesLevel3 = await getMissingClassesOfMaturityLevel(MaturityLevel.Niveau3, store);
+  const invalidPropertiesOfLevel3: ValidatedProperty[] = invalidPropertiesBymaturityLevel[MaturityLevel.Niveau3] ?? [];
+  // Check optional properties of level 3 are used (but not by every instance)
+  const missingOptionalPropertiesOfLevel3 = await getMissingOptionalPropertiesOfMaturityLevel(MaturityLevel.Niveau3, store);
 
-  // If no invalid properties of level 1 are found 
+  let reachedMaturity: MaturityLevel = MaturityLevel.Niveau0;
+  // If no invalid properties of level 1 are found
   // AND all classes are used of the maturity level
   // AND optional properties are used at least once (except heeftTegenstander, heeftOnthouder)
   if (!invalidPropertiesOfLevel1.length && !missingClassesLevel1.length && !missingOptionalPropertiesOfLevel1.length) {
     reachedMaturity = MaturityLevel.Niveau1;
   
-    // LEVEL 2
-    mandatarissenThatAreNotDereferenced = await getMandatarissenThatAreNotDereferenced(store);
     if (!mandatarissenThatAreNotDereferenced.length) {
       reachedMaturity = MaturityLevel.Niveau2;
 
-      // LEVEL 3
-      missingClassesLevel3 = await getMissingClassesOfMaturityLevel(MaturityLevel.Niveau3, store);
-      invalidPropertiesOfLevel3 = invalidPropertiesBymaturityLevel[MaturityLevel.Niveau3] ? invalidPropertiesBymaturityLevel[MaturityLevel.Niveau3] : [];
-      // Check optional properties of level 1 are used (but not by every instance)
-      missingOptionalPropertiesOfLevel3 = await getMissingOptionalPropertiesOfMaturityLevel(MaturityLevel.Niveau3, store);
-      // If no invalid properties of level 3 are found AND all classes are used of the maturity level
-      if (!invalidPropertiesOfLevel3.length && !missingClassesLevel3.length && !missingOptionalPropertiesOfLevel1.length) reachedMaturity = MaturityLevel.Niveau3;
+      // If no invalid properties of level 3 are found 
+      // AND all classes are used of the maturity level
+      // AND optional properties are used at least once
+      if (!invalidPropertiesOfLevel3.length && !missingClassesLevel3.length && !missingOptionalPropertiesOfLevel3.length) {
+        reachedMaturity = MaturityLevel.Niveau3;
+      }
     }
   }
   
