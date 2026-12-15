@@ -56,6 +56,8 @@ export type SparqlConstraint = {
 
 export type ValidatedProperty = {
   name: string;
+  usedShape?: string;
+  shapeName?: string;
   targetClass?: string;
   description: string;
   path: string;
