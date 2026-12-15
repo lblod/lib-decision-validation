@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="nl"  lang="nl-be">
+  <head>
+    <meta charset="utf-8">
+    <title>Centrale Vindplaats</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="frontend-centrale-vindplaats/config/environment" content="%7B%22modulePrefix%22%3A%22frontend-centrale-vindplaats%22%2C%22environment%22%3A%22production%22%2C%22rootURL%22%3A%22%2F%22%2C%22locationType%22%3A%22history%22%2C%22metis%22%3A%7B%22routes%22%3A%7B%7D%2C%22baseUrl%22%3A%22http://data.lblod.info/%22%7D%2C%22yasgui%22%3A%7B%22defaultQuery%22%3A%22%7B%7BYASGUI_DEFAULT_QUERY%7D%7D%22%2C%22extraPrefixes%22%3A%22%7B%7BYASGUI_EXTRA_PREFIXES%7D%7D%22%7D%2C%22fastboot%22%3A%7B%22hostWhitelist%22%3A%5B%7B%7D%2C%22localhost%22%2C%7B%7D%5D%7D%2C%22EmberENV%22%3A%7B%22EXTEND_PROTOTYPES%22%3Afalse%2C%22FEATURES%22%3A%7B%7D%2C%22_APPLICATION_TEMPLATE_WRAPPER%22%3Afalse%2C%22_DEFAULT_ASYNC_OBSERVERS%22%3Atrue%2C%22_JQUERY_INTEGRATION%22%3Afalse%2C%22_TEMPLATE_ONLY_GLIMMER_COMPONENTS%22%3Atrue%7D%2C%22APP%22%3A%7B%22name%22%3A%22frontend-centrale-vindplaats%22%2C%22version%22%3A%220.3.1%2B7b0725de%22%7D%7D" />
+<!-- EMBER_CLI_FASTBOOT_TITLE -->
+
+    <link integrity="" rel="stylesheet" href="/assets/vendor-d41d8cd98f00b204e9800998ecf8427e.css">
+<link rel="stylesheet" href="/assets/chunk.32.c07c160f776a473c16d1.css" integrity="sha256-lOGlKasG8qJ3LIsSUjVoDs3eH+etRi1soiyjXPtWu2A= sha512-qr2//53on7IVMevAY9w2op/1bQ5RhrGU+I5X2UC8joSmEnQXeMDmoy9pkKlFc56pqp4mL9N9u8lMP54e3b9wlA==" />
+    <link integrity="" rel="stylesheet" href="/assets/frontend-centrale-vindplaats-b3e0e37444b7e082317a97bea1742527.css">
+    <link rel="icon" href="/assets/images/favicon.svg">
+
+
+    
+  </head>
+  <body>
+    <script type="x/boundary" id="fastboot-body-start"></script>
+  <div data-au-modal-container></div>
+
+
+
+    <header class="au-c-main-header">
+      <div class="au-c-main-header__title-group">
+        
+    <div aria-live="assertive" aria-controls="main" aria-atomic="true" aria-relevant="all">
+      <span class="au-u-hidden-visually">
+        Nieuwe pagina: fallback
+      </span>
+    </div>
+  
+        
+      <a href="https://www.vlaanderen.be" class="au-c-brand au-c-brand--link " aria-labelledby="ember7234-brandTitle">
+        <div class="au-c-brand__logo">
+          <svg role="img" id="ember7234-leeuw" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 19.61 31.05" aria-labelledby="ember7234-logoVlaanderen" aria-hidden="true">
+            <title id="ember7234-logoVlaanderen">Logo Vlaanderen</title>
+            <path id="ember7234-Logo_Vlaanderen" data-name="Logo Vlaanderen" d="M19.61,16c-1.08-.82-1.59,0-2.27,0s-1.12-1-1.56-.75c-0.85.43,0.34,2,.86,2.27a12.51,12.51,0,0,0,1.18.59,1.72,1.72,0,0,1,1,1.55,3,3,0,0,1,0,.75c-0.31,1.32-2.64,2.52-4,1.61a3,3,0,0,1-1.4-2c-0.36-1.73-1.62-3-2-4.7-0.25-1-.43-2.12-0.7-3.15S10.17,10,9.94,9A27.44,27.44,0,0,0,9,5.92C7.71,2.61,7.14,2.85,7.14,2.85s0.46,0.92,2.15,9A47.8,47.8,0,0,0,10.42,17c0.16,0.42.44,1.32,0.62,1.72,0.54,1.16,2,2.92,2.05,4.51,0.05,0.92.16,1.68,0.18,2.37a7.37,7.37,0,0,0,.24,1.4c0.35,1,3.14,4.09,6.1,4.09V28.68a10.88,10.88,0,0,1-5.79-1.82,6.37,6.37,0,0,1,.35-1.7,2.78,2.78,0,0,1,2.39-1.94,17.91,17.91,0,0,1,3,.31V16ZM6.82,7.36c-0.11,1.77-2.87,4.2-3.73,5.75A11.43,11.43,0,0,0,2,15.95a7.53,7.53,0,0,0,.62,4.67c0.91,2.18-.12,3,0.59,2.54,0.88-.72.75-2.39,0.68-3.43a14.77,14.77,0,0,1,0-2.82A13.29,13.29,0,0,1,6.3,11.58a4.84,4.84,0,0,0,.52-4.22m0.56,5s0.29,1.4-1,5c-3.26,9.45,3,10.34,4.74,12.56,0,0,.69-1-2.14-4-1-1.12-2-3.6-1.15-7.15,1.17-5.13-.5-6.39-0.5-6.39M1.21,6.2A4.53,4.53,0,0,1,1,4.7C1.2,2.48,3.23,1.58,3.73,1.25A2.7,2.7,0,0,0,4.76,0,3,3,0,0,1,3.55,3.67,6.06,6.06,0,0,0,1.21,6.2M6.32,4.05c0.11,0.23,1,1.45-2.48,4.27s-2.36,4.84-2.36,4.84-3.66-2,.56-5.53S5.39,3.43,5.39,3.43a1.05,1.05,0,0,1,.93.63m4.46,1.08c0.59,0.08,1,1.92,2.35,2.32,1,0.29,2.08.13,2.32,0.74a0.52,0.52,0,0,0,.37.92C16.21,8,16.4,3.88,10.79,5.14ZM12.64,6c0-.13.12,0,0.27-0.12a1.66,1.66,0,0,1,.59-0.48,1,1,0,0,1,.62,0c0.12,0,0,.33,0,0.4s-0.74-.09-0.74.32c0,0.67.91,0,1.38,0,0.23,1.64-2.48,1.19-2.08-.16h0Z"></path>
+          </svg>
+        </div>
+        <p class="au-c-brand__logotype">
+          <span id="ember7234-brandTitle" class="au-c-brand__main">Vlaanderen</span>
+<!---->        </p>
+      </a>
+  
+          <a id="ember7235" class="ember-view au-c-main-header__title au-c-main-header__title--link" href="/">
+            De Centrale Vindplaats — Ontdek gestructureerde informatie in notulen, besluiten, codelijsten en meer.
+          </a>
+        <a href="#content" class="au-c-main-header__skiplink">
+          Naar de hoofdinhoud
+        </a>
+      </div>
+      <nav class="au-c-main-header__actions">
+        <ul class="au-c-list-horizontal">
+<!---->          <li class="au-c-list-horizontal__item">
+            
+
+          </li>
+        </ul>
+      </nav>
+    </header>
+  
+
+
+<main id="main" class="au-c-main-container">
+  <div class="au-c-main-container__content au-c-main-container__content--scroll" id="content">
+    <div><div class="au-o-layout au-o-layout--large">
+  <div class="au-o-region-large">
+    <div class="au-o-grid au-o-grid--center">
+      <div class="au-o-grid__item au-u-5-6 au-u-2-3@medium">
+
+
+          <div class="au-o-region">
+            
+      <h1 class="au-c-heading au-c-heading--1 au-u-word-break au-u-margin-bottom">
+        
+              Detailpagina voor onderwerp
+            
+      </h1>
+  
+            <p class="au-u-h3 au-u-light">
+              Deze pagina geeft informatie over het onderwerp
+              <a id="ember7236" class="ember-view loading au-c-link
+        
+        
+         au-u-word-break" href="#">
+<!---->        http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36
+<!---->    </a>
+              weer, door relaties en details te tonen.
+            </p>
+          </div>
+
+          <hr class="au-c-hr ">
+
+          <div class="au-o-region">
+            
+      <h2 class="au-c-heading au-c-heading--3 au-u-margin-bottom-small">
+        
+              Eigenschappen en relaties
+            
+      </h2>
+  
+            <p class="au-u-margin-bottom">
+              Directe links van het onderwerp.
+            </p>
+
+            <div class="au-u-margin-bottom-large">
+                
+    <div class="au-c-table-wrapper">
+      <table class="au-c-table " about="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+<!---->          <thead class="au-c-table__header">
+            
+                  <tr>
+                    <th>Eigenschap</th>
+                    <th>Waarde</th>
+                  </tr>
+                  
+          </thead>
+          <tbody class="au-c-table__body">
+            
+                          <tr property="http://www.w3.org/1999/02/22-rdf-syntax-ns#type" resource="http://xmlns.com/foaf/0.1/Agent">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">
+<!---->        http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://xmlns.com/foaf/0.1/Agent">
+<!---->        http://xmlns.com/foaf/0.1/Agent
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/1999/02/22-rdf-syntax-ns#type" resource="http://data.vlaanderen.be/ns/besluit#Bestuurseenheid">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">
+<!---->        http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#Bestuurseenheid">
+<!---->        http://data.vlaanderen.be/ns/besluit#Bestuurseenheid
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/1999/02/22-rdf-syntax-ns#type" resource="http://www.w3.org/2004/02/skos/core#Concept">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">
+<!---->        http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/2004/02/skos/core#Concept">
+<!---->        http://www.w3.org/2004/02/skos/core#Concept
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/1999/02/22-rdf-syntax-ns#type" resource="http://www.w3.org/ns/org#Organization">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">
+<!---->        http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#Organization">
+<!---->        http://www.w3.org/ns/org#Organization
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/1999/02/22-rdf-syntax-ns#type" resource="http://purl.org/dc/terms/Agent">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">
+<!---->        http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://purl.org/dc/terms/Agent">
+<!---->        http://purl.org/dc/terms/Agent
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/d64b138952736de32fc75d548c9c82b3e9be9cb8295750b8e63e07fac2c4971c">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <a id="ember7237" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuurseenheden/d64b138952736de32fc75d548c9c82b3e9be9cb8295750b8e63e07fac2c4971c">
+<!---->        
+      http://data.lblod.info/id/bestuurseenheden/d64b138952736de32fc75d548c9c82b3e9be9cb8295750b8e63e07fac2c4971c
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/org#hasPrimarySite" resource="http://data.lblod.info/id/vestigingen/81290a7ae9a9e7d8dc1866d8901c3a7f">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#hasPrimarySite">
+<!---->        http://www.w3.org/ns/org#hasPrimarySite
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <a id="ember7238" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/vestigingen/81290a7ae9a9e7d8dc1866d8901c3a7f">
+<!---->        
+      http://data.lblod.info/id/vestigingen/81290a7ae9a9e7d8dc1866d8901c3a7f
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/2002/07/owl#sameAs" resource="http://data.vlaanderen.be/doc/organisatie/OVO002049">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/2002/07/owl#sameAs">
+<!---->        http://www.w3.org/2002/07/owl#sameAs
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/doc/organisatie/OVO002049">
+<!---->        http://data.vlaanderen.be/doc/organisatie/OVO002049
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/org#classification" resource="http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/5ab0e9b8a3b2ca7c5e000001">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#classification">
+<!---->        http://www.w3.org/ns/org#classification
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/5ab0e9b8a3b2ca7c5e000001">
+<!---->        http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/5ab0e9b8a3b2ca7c5e000001
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                          <tr property="http://mu.semte.ch/vocabularies/core/uuid" content="b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://mu.semte.ch/vocabularies/core/uuid">
+<!---->        http://mu.semte.ch/vocabularies/core/uuid
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                              <span class="au-u-word-break">
+                                b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36
+                              </span>
+                            </td>
+                          </tr>
+                          <tr property="http://data.vlaanderen.be/ns/besluit#classificatie" resource="http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/5ab0e9b8a3b2ca7c5e000001">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#classificatie">
+<!---->        http://data.vlaanderen.be/ns/besluit#classificatie
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/5ab0e9b8a3b2ca7c5e000001">
+<!---->        http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/5ab0e9b8a3b2ca7c5e000001
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/2004/02/skos/core#prefLabel" content="Destelbergen">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/2004/02/skos/core#prefLabel">
+<!---->        http://www.w3.org/2004/02/skos/core#prefLabel
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                              <span class="au-u-word-break">
+                                Destelbergen
+                              </span>
+                            </td>
+                          </tr>
+                          <tr property="http://data.vlaanderen.be/ns/besluit#werkingsgebied" resource="http://data.lblod.info/id/werkingsgebieden/c390151b9698fd323a7c021f36085f0e2e2ce84fd2aee26a70ed5553bb98c032">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#werkingsgebied">
+<!---->        http://data.vlaanderen.be/ns/besluit#werkingsgebied
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <a id="ember7239" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/werkingsgebieden/c390151b9698fd323a7c021f36085f0e2e2ce84fd2aee26a70ed5553bb98c032">
+<!---->        
+      http://data.lblod.info/id/werkingsgebieden/c390151b9698fd323a7c021f36085f0e2e2ce84fd2aee26a70ed5553bb98c032
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/adms#identifier" resource="http://data.lblod.info/id/identificatoren/3d2a602bdc997115ab3e501d33f94064">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/adms#identifier">
+<!---->        http://www.w3.org/ns/adms#identifier
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <a id="ember7240" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/identificatoren/3d2a602bdc997115ab3e501d33f94064">
+<!---->        
+      http://data.lblod.info/id/identificatoren/3d2a602bdc997115ab3e501d33f94064
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/adms#identifier" resource="http://data.lblod.info/id/identificatoren/e61231bf9a10cb32a968606783dad200">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/adms#identifier">
+<!---->        http://www.w3.org/ns/adms#identifier
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <a id="ember7241" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/identificatoren/e61231bf9a10cb32a968606783dad200">
+<!---->        
+      http://data.lblod.info/id/identificatoren/e61231bf9a10cb32a968606783dad200
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/adms#identifier" resource="http://data.lblod.info/id/identificatoren/f5a61f45-b5f9-4807-9210-1b640c72e654">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/adms#identifier">
+<!---->        http://www.w3.org/ns/adms#identifier
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <a id="ember7242" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/identificatoren/f5a61f45-b5f9-4807-9210-1b640c72e654">
+<!---->        
+      http://data.lblod.info/id/identificatoren/f5a61f45-b5f9-4807-9210-1b640c72e654
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/regorg#orgStatus" resource="http://lblod.data.gift/concepts/63cc561de9188d64ba5840a42ae8f0d6">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/regorg#orgStatus">
+<!---->        http://www.w3.org/ns/regorg#orgStatus
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://lblod.data.gift/concepts/63cc561de9188d64ba5840a42ae8f0d6">
+<!---->        http://lblod.data.gift/concepts/63cc561de9188d64ba5840a42ae8f0d6
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                          <tr property="http://purl.org/dc/terms/identifier" content="0207450633">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://purl.org/dc/terms/identifier">
+<!---->        http://purl.org/dc/terms/identifier
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                              <span class="au-u-word-break">
+                                0207450633
+                              </span>
+                            </td>
+                          </tr>
+                          <tr property="http://purl.org/dc/terms/identifier" content="OVO002049">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://purl.org/dc/terms/identifier">
+<!---->        http://purl.org/dc/terms/identifier
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                              <span class="au-u-word-break">
+                                OVO002049
+                              </span>
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/regorg#legalName" content="Destelbergen">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/regorg#legalName">
+<!---->        http://www.w3.org/ns/regorg#legalName
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                              <span class="au-u-word-break">
+                                Destelbergen
+                              </span>
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/org#hasSubOrganization" resource="http://data.lblod.info/id/bestuurseenheden/4bb83a0635b69132a4de91667c0a30f228720bda01584b3a01c4cf7ddfc12664">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#hasSubOrganization">
+<!---->        http://www.w3.org/ns/org#hasSubOrganization
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <a id="ember7243" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuurseenheden/4bb83a0635b69132a4de91667c0a30f228720bda01584b3a01c4cf7ddfc12664">
+<!---->        
+      http://data.lblod.info/id/bestuurseenheden/4bb83a0635b69132a4de91667c0a30f228720bda01584b3a01c4cf7ddfc12664
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/org#hasSubOrganization" resource="http://data.lblod.info/id/bestuurseenheden/93389f5157ceb037c5e38d7b8119cef632528b870e91e209c033bc2eac220cc1">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#hasSubOrganization">
+<!---->        http://www.w3.org/ns/org#hasSubOrganization
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <a id="ember7244" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuurseenheden/93389f5157ceb037c5e38d7b8119cef632528b870e91e209c033bc2eac220cc1">
+<!---->        
+      http://data.lblod.info/id/bestuurseenheden/93389f5157ceb037c5e38d7b8119cef632528b870e91e209c033bc2eac220cc1
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://www.w3.org/ns/org#hasSubOrganization" resource="http://data.lblod.info/id/bestuurseenheden/1d3478c91c85f0fbd40a684bbdb94e74f255a22634f4fc32f7bb83ef89df54e9">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#hasSubOrganization">
+<!---->        http://www.w3.org/ns/org#hasSubOrganization
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <a id="ember7245" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuurseenheden/1d3478c91c85f0fbd40a684bbdb94e74f255a22634f4fc32f7bb83ef89df54e9">
+<!---->        
+      http://data.lblod.info/id/bestuurseenheden/1d3478c91c85f0fbd40a684bbdb94e74f255a22634f4fc32f7bb83ef89df54e9
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur" resource="http://data.lblod.info/id/betrokkenLokaleBesturen/61F166DB51BFC225E4ECEEDB">
+                            <td>
+                                  <a id="ember7246" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/vocabularies/erediensten/betrokkenBestuur">
+<!---->        
+      http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur
+    
+<!---->    </a>
+
+                            </td>
+                            <td>
+                                  <a id="ember7247" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/betrokkenLokaleBesturen/61F166DB51BFC225E4ECEEDB">
+<!---->        
+      http://data.lblod.info/id/betrokkenLokaleBesturen/61F166DB51BFC225E4ECEEDB
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur" resource="http://data.lblod.info/id/betrokkenLokaleBesturen/8c0bdf9fbc12d7b25affbb91ab8a7e8c">
+                            <td>
+                                  <a id="ember7248" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/vocabularies/erediensten/betrokkenBestuur">
+<!---->        
+      http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur
+    
+<!---->    </a>
+
+                            </td>
+                            <td>
+                                  <a id="ember7249" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/betrokkenLokaleBesturen/8c0bdf9fbc12d7b25affbb91ab8a7e8c">
+<!---->        
+      http://data.lblod.info/id/betrokkenLokaleBesturen/8c0bdf9fbc12d7b25affbb91ab8a7e8c
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur" resource="http://data.lblod.info/id/betrokkenLokaleBesturen/61F1669451BFC225E4ECEED9">
+                            <td>
+                                  <a id="ember7250" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/vocabularies/erediensten/betrokkenBestuur">
+<!---->        
+      http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur
+    
+<!---->    </a>
+
+                            </td>
+                            <td>
+                                  <a id="ember7251" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/betrokkenLokaleBesturen/61F1669451BFC225E4ECEED9">
+<!---->        
+      http://data.lblod.info/id/betrokkenLokaleBesturen/61F1669451BFC225E4ECEED9
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur" resource="http://data.lblod.info/id/betrokkenLokaleBesturen/61F166B451BFC225E4ECEEDA">
+                            <td>
+                                  <a id="ember7252" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/vocabularies/erediensten/betrokkenBestuur">
+<!---->        
+      http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur
+    
+<!---->    </a>
+
+                            </td>
+                            <td>
+                                  <a id="ember7253" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/betrokkenLokaleBesturen/61F166B451BFC225E4ECEEDA">
+<!---->        
+      http://data.lblod.info/id/betrokkenLokaleBesturen/61F166B451BFC225E4ECEEDA
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur" resource="http://data.lblod.info/id/betrokkenLokaleBesturen/744e85a0-5217-4f1e-a863-5845f7b19b5a">
+                            <td>
+                                  <a id="ember7254" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/vocabularies/erediensten/betrokkenBestuur">
+<!---->        
+      http://data.lblod.info/vocabularies/erediensten/betrokkenBestuur
+    
+<!---->    </a>
+
+                            </td>
+                            <td>
+                                  <a id="ember7255" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/betrokkenLokaleBesturen/744e85a0-5217-4f1e-a863-5845f7b19b5a">
+<!---->        
+      http://data.lblod.info/id/betrokkenLokaleBesturen/744e85a0-5217-4f1e-a863-5845f7b19b5a
+    
+<!---->    </a>
+
+                            </td>
+                          </tr>
+                          <tr property="https://data.vlaanderen.be/ns/organisatie#rechtsvorm" resource="http://lblod.data.gift/concepts/4a55b679-e4c7-4014-a0b8-3d6762e0225f">
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="https://data.vlaanderen.be/ns/organisatie#rechtsvorm">
+<!---->        https://data.vlaanderen.be/ns/organisatie#rechtsvorm
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                            <td>
+                                  <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://lblod.data.gift/concepts/4a55b679-e4c7-4014-a0b8-3d6762e0225f">
+<!---->        http://lblod.data.gift/concepts/4a55b679-e4c7-4014-a0b8-3d6762e0225f
+<!---->    </a>
+      </li>
+    </ul>
+
+                            </td>
+                          </tr>
+                  
+          </tbody>
+<!---->      </table>
+    </div>
+  
+                  
+    <div class="au-c-toolbar
+        
+        
+        
+        au-c-toolbar--medium
+        au-c-toolbar--nowrap">
+      
+  <div class="au-c-pagination">
+    <div class="au-c-pagination__list-item">
+<!---->    </div>
+    <p>
+      <span class="au-u-hidden-visually">Resultaten </span>
+      <strong>
+        1 - 29
+      </strong>
+      van
+      29
+    </p>
+    <div class="au-c-pagination__list-item">
+<!---->    </div>
+  </div>
+
+    </div>
+  
+            </div>
+          </div>
+
+          
+      <h3 class="au-c-heading au-c-heading--2 au-u-margin-bottom-small">
+        
+            Verwijzingen
+          
+      </h3>
+  
+          <p class="au-u-margin-bottom">
+            Inverse links naar het onderwerp.
+          </p>
+
+          <div class="au-u-margin-bottom-large">
+              
+    <div class="au-c-table-wrapper">
+      <table class="au-c-table ">
+<!---->          <thead class="au-c-table__header">
+            
+                  <tr>
+                    <th>Eigenschap</th>
+                    <th>Onderwerp</th>
+                  </tr>
+                
+          </thead>
+          <tbody class="au-c-table__body">
+            
+                      <tr resource="http://data.lblod.info/id/fracties/5D68E211A3ACB600090002A6">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7256" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/5D68E211A3ACB600090002A6">
+<!---->        
+      http://data.lblod.info/id/fracties/5D68E211A3ACB600090002A6
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/5D68E222A3ACB600090002A7">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7257" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/5D68E222A3ACB600090002A7">
+<!---->        
+      http://data.lblod.info/id/fracties/5D68E222A3ACB600090002A7
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/5D68E231A3ACB600090002A8">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7258" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/5D68E231A3ACB600090002A8">
+<!---->        
+      http://data.lblod.info/id/fracties/5D68E231A3ACB600090002A8
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/5D68E23EA3ACB600090002A9">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7259" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/5D68E23EA3ACB600090002A9">
+<!---->        
+      http://data.lblod.info/id/fracties/5D68E23EA3ACB600090002A9
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/5D68E246A3ACB600090002AA">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7260" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/5D68E246A3ACB600090002AA">
+<!---->        
+      http://data.lblod.info/id/fracties/5D68E246A3ACB600090002AA
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/5D68E24CA3ACB600090002AB">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7261" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/5D68E24CA3ACB600090002AB">
+<!---->        
+      http://data.lblod.info/id/fracties/5D68E24CA3ACB600090002AB
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/add863ce357346eb83f8e9e7c860052bc85aab5859f6bab4ec86be42ff328e4e">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7262" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/add863ce357346eb83f8e9e7c860052bc85aab5859f6bab4ec86be42ff328e4e">
+<!---->        
+      http://data.lblod.info/id/fracties/add863ce357346eb83f8e9e7c860052bc85aab5859f6bab4ec86be42ff328e4e
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/e13153c203324c58dcadc48abdad18fac4c3a41433b90857cf18ebdcc2bf320d">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7263" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/e13153c203324c58dcadc48abdad18fac4c3a41433b90857cf18ebdcc2bf320d">
+<!---->        
+      http://data.lblod.info/id/fracties/e13153c203324c58dcadc48abdad18fac4c3a41433b90857cf18ebdcc2bf320d
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/671F964C0C2BDDC7570107CC">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7264" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/671F964C0C2BDDC7570107CC">
+<!---->        
+      http://data.lblod.info/id/fracties/671F964C0C2BDDC7570107CC
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/671F96530C2BDDC7570107CD">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7265" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/671F96530C2BDDC7570107CD">
+<!---->        
+      http://data.lblod.info/id/fracties/671F96530C2BDDC7570107CD
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/671F96550C2BDDC7570107CE">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7266" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/671F96550C2BDDC7570107CE">
+<!---->        
+      http://data.lblod.info/id/fracties/671F96550C2BDDC7570107CE
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/671F96570C2BDDC7570107CF">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7267" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/671F96570C2BDDC7570107CF">
+<!---->        
+      http://data.lblod.info/id/fracties/671F96570C2BDDC7570107CF
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/d26062127885ec5d3dbfa17ceacf13741421b59f39bf5b0a8cb32dd6c2fbc2b5">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7268" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/d26062127885ec5d3dbfa17ceacf13741421b59f39bf5b0a8cb32dd6c2fbc2b5">
+<!---->        
+      http://data.lblod.info/id/fracties/d26062127885ec5d3dbfa17ceacf13741421b59f39bf5b0a8cb32dd6c2fbc2b5
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/c983a716c27a428e4db544af4b4fa1749e274082a37050c0f2002051666d2d18">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7269" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/c983a716c27a428e4db544af4b4fa1749e274082a37050c0f2002051666d2d18">
+<!---->        
+      http://data.lblod.info/id/fracties/c983a716c27a428e4db544af4b4fa1749e274082a37050c0f2002051666d2d18
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/aa082af432b17df0fa6fe748ad642d6c6c25381fabfb4d546ffbd3ec1abc85cf">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7270" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/aa082af432b17df0fa6fe748ad642d6c6c25381fabfb4d546ffbd3ec1abc85cf">
+<!---->        
+      http://data.lblod.info/id/fracties/aa082af432b17df0fa6fe748ad642d6c6c25381fabfb4d546ffbd3ec1abc85cf
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/bestuurseenheden/d64b138952736de32fc75d548c9c82b3e9be9cb8295750b8e63e07fac2c4971c">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7271" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuurseenheden/d64b138952736de32fc75d548c9c82b3e9be9cb8295750b8e63e07fac2c4971c">
+<!---->        
+      http://data.lblod.info/id/bestuurseenheden/d64b138952736de32fc75d548c9c82b3e9be9cb8295750b8e63e07fac2c4971c
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/fracties/671F96580C2BDDC7570107D0">
+                        <td property="http://www.w3.org/ns/org#linkedTo" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#linkedTo">
+<!---->        http://www.w3.org/ns/org#linkedTo
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7272" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/fracties/671F96580C2BDDC7570107D0">
+<!---->        
+      http://data.lblod.info/id/fracties/671F96580C2BDDC7570107D0
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/bestuursorganen/28496685de51ab8031c241294f95a4cf4c989972adea80508a34bddf86fb4e7d">
+                        <td property="http://data.vlaanderen.be/ns/besluit#bestuurt" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#bestuurt">
+<!---->        http://data.vlaanderen.be/ns/besluit#bestuurt
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7273" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuursorganen/28496685de51ab8031c241294f95a4cf4c989972adea80508a34bddf86fb4e7d">
+<!---->        
+      http://data.lblod.info/id/bestuursorganen/28496685de51ab8031c241294f95a4cf4c989972adea80508a34bddf86fb4e7d
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/bestuursorganen/2fdecc4b0a710c418d7e9781e0c003a7d92fcb5fec6327b6e3ff3337d62298ef">
+                        <td property="http://data.vlaanderen.be/ns/besluit#bestuurt" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#bestuurt">
+<!---->        http://data.vlaanderen.be/ns/besluit#bestuurt
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7274" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuursorganen/2fdecc4b0a710c418d7e9781e0c003a7d92fcb5fec6327b6e3ff3337d62298ef">
+<!---->        
+      http://data.lblod.info/id/bestuursorganen/2fdecc4b0a710c418d7e9781e0c003a7d92fcb5fec6327b6e3ff3337d62298ef
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/bestuursorganen/a8ae39ca699b5a44b0b19eb6fad6c5eca326868fb11103ea32a8b0da481626b7">
+                        <td property="http://data.vlaanderen.be/ns/besluit#bestuurt" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#bestuurt">
+<!---->        http://data.vlaanderen.be/ns/besluit#bestuurt
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7275" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuursorganen/a8ae39ca699b5a44b0b19eb6fad6c5eca326868fb11103ea32a8b0da481626b7">
+<!---->        
+      http://data.lblod.info/id/bestuursorganen/a8ae39ca699b5a44b0b19eb6fad6c5eca326868fb11103ea32a8b0da481626b7
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/bestuursorganen/50d9d9eaa2c3568466924798ab11f437b883bc1bbfbe6273c304aa40863516a7">
+                        <td property="http://data.vlaanderen.be/ns/besluit#bestuurt" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#bestuurt">
+<!---->        http://data.vlaanderen.be/ns/besluit#bestuurt
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7276" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuursorganen/50d9d9eaa2c3568466924798ab11f437b883bc1bbfbe6273c304aa40863516a7">
+<!---->        
+      http://data.lblod.info/id/bestuursorganen/50d9d9eaa2c3568466924798ab11f437b883bc1bbfbe6273c304aa40863516a7
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/bestuursorganen/a9b181d3eec22bca98f99c876be923bc808dd078e086e387bba27a9058ad8b99">
+                        <td property="http://data.vlaanderen.be/ns/besluit#bestuurt" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#bestuurt">
+<!---->        http://data.vlaanderen.be/ns/besluit#bestuurt
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7277" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuursorganen/a9b181d3eec22bca98f99c876be923bc808dd078e086e387bba27a9058ad8b99">
+<!---->        
+      http://data.lblod.info/id/bestuursorganen/a9b181d3eec22bca98f99c876be923bc808dd078e086e387bba27a9058ad8b99
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/bestuursorganen/c6a291ede0e11c1132be38a3ecfd1944f171983f12911a64ef37f4f5aeb0fd73">
+                        <td property="http://data.vlaanderen.be/ns/besluit#bestuurt" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#bestuurt">
+<!---->        http://data.vlaanderen.be/ns/besluit#bestuurt
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7278" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuursorganen/c6a291ede0e11c1132be38a3ecfd1944f171983f12911a64ef37f4f5aeb0fd73">
+<!---->        
+      http://data.lblod.info/id/bestuursorganen/c6a291ede0e11c1132be38a3ecfd1944f171983f12911a64ef37f4f5aeb0fd73
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/bestuursorganen/f771eefd9579162f80880bd3233dcbe827d42e6a0a8041e08e9036d22b81fa7a">
+                        <td property="http://data.vlaanderen.be/ns/besluit#bestuurt" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://data.vlaanderen.be/ns/besluit#bestuurt">
+<!---->        http://data.vlaanderen.be/ns/besluit#bestuurt
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7279" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuursorganen/f771eefd9579162f80880bd3233dcbe827d42e6a0a8041e08e9036d22b81fa7a">
+<!---->        
+      http://data.lblod.info/id/bestuursorganen/f771eefd9579162f80880bd3233dcbe827d42e6a0a8041e08e9036d22b81fa7a
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/24f19e2ea6b005dd91522094355ce009bb5e633e">
+                        <td property="http://www.w3.org/ns/org#organization" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#organization">
+<!---->        http://www.w3.org/ns/org#organization
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7280" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/24f19e2ea6b005dd91522094355ce009bb5e633e">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/24f19e2ea6b005dd91522094355ce009bb5e633e
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/7e65a62209bf2cdc2af036c0d628d83b1c32d60d">
+                        <td property="http://www.w3.org/ns/org#organization" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#organization">
+<!---->        http://www.w3.org/ns/org#organization
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7281" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/7e65a62209bf2cdc2af036c0d628d83b1c32d60d">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/7e65a62209bf2cdc2af036c0d628d83b1c32d60d
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/bestuurseenheden/298b13541e1e85de4b71535197aa1f3bbc4bdb67f0fe0f58ab4a7dc207af61fa">
+                        <td property="http://www.w3.org/ns/org#hasSubOrganization" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#hasSubOrganization">
+<!---->        http://www.w3.org/ns/org#hasSubOrganization
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7282" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/bestuurseenheden/298b13541e1e85de4b71535197aa1f3bbc4bdb67f0fe0f58ab4a7dc207af61fa">
+<!---->        
+      http://data.lblod.info/id/bestuurseenheden/298b13541e1e85de4b71535197aa1f3bbc4bdb67f0fe0f58ab4a7dc207af61fa
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/2e91c685-c005-11f1-a131-fa5b33bd5578">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7283" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/2e91c685-c005-11f1-a131-fa5b33bd5578">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/2e91c685-c005-11f1-a131-fa5b33bd5578
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/6B20016BB676EF7C39CD2251">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7284" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/6B20016BB676EF7C39CD2251">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/6B20016BB676EF7C39CD2251
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/8822e44bd0a2bcac2fcc86ae9f3334e2543f240d">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7285" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/8822e44bd0a2bcac2fcc86ae9f3334e2543f240d">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/8822e44bd0a2bcac2fcc86ae9f3334e2543f240d
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/a435840f3f30bef3e631f5bddfd046e22e66fb28">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7286" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/a435840f3f30bef3e631f5bddfd046e22e66fb28">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/a435840f3f30bef3e631f5bddfd046e22e66fb28
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/6B09A0FC1DB92208678640C3">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7287" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/6B09A0FC1DB92208678640C3">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/6B09A0FC1DB92208678640C3
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/2e92e046-c005-11f1-a131-fa5b33bd5578">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7288" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/2e92e046-c005-11f1-a131-fa5b33bd5578">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/2e92e046-c005-11f1-a131-fa5b33bd5578
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/6B0E9091221054E3C05FC04D">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7289" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/6B0E9091221054E3C05FC04D">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/6B0E9091221054E3C05FC04D
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/6B11A3C6DE5C87C815A87C6C">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7290" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/6B11A3C6DE5C87C815A87C6C">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/6B11A3C6DE5C87C815A87C6C
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/6B19554C53485615E83C1961">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7291" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/6B19554C53485615E83C1961">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/6B19554C53485615E83C1961
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/fd5f081b363f2e8629177c032ccca1b022a4d250">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7292" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/fd5f081b363f2e8629177c032ccca1b022a4d250">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/fd5f081b363f2e8629177c032ccca1b022a4d250
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/52700b6d6647012fa0bbf4d9b9399536dee3d298">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7293" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/52700b6d6647012fa0bbf4d9b9399536dee3d298">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/52700b6d6647012fa0bbf4d9b9399536dee3d298
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/6B1A41F449FFF37538532E6A">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7294" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/6B1A41F449FFF37538532E6A">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/6B1A41F449FFF37538532E6A
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                      <tr resource="http://data.lblod.info/id/lidmaatschap/370091c45eb8613b508b3bc65b640064c7042d1b">
+                        <td property="http://www.w3.org/ns/org#member" resource="http://data.lblod.info/id/bestuurseenheden/b80c00718ab23cc3676202e24a5ec9a92823d38ca970c0fd4ff6e3754b721d36">
+                              <ul class="au-c-list-horizontal">
+      <li class="au-c-list-horizontal__item">
+        <a class="au-c-link   au-u-word-break-all" target="_blank" rel="noopener noreferrer" href="http://www.w3.org/ns/org#member">
+<!---->        http://www.w3.org/ns/org#member
+<!---->    </a>
+      </li>
+    </ul>
+
+                        </td>
+                        <td>
+                              <a id="ember7295" class="ember-view au-c-link
+        
+        
+         au-u-word-break-all" href="/id/lidmaatschap/370091c45eb8613b508b3bc65b640064c7042d1b">
+<!---->        
+      http://data.lblod.info/id/lidmaatschap/370091c45eb8613b508b3bc65b640064c7042d1b
+    
+<!---->    </a>
+
+                        </td>
+                      </tr>
+                
+          </tbody>
+<!---->      </table>
+    </div>
+  
+                
+    <div class="au-c-toolbar
+        
+        
+        
+        au-c-toolbar--medium
+        au-c-toolbar--nowrap">
+      
+  <div class="au-c-pagination">
+    <div class="au-c-pagination__list-item">
+<!---->    </div>
+    <p>
+      <span class="au-u-hidden-visually">Resultaten </span>
+      <strong>
+        1 - 40
+      </strong>
+      van
+      40
+    </p>
+    <div class="au-c-pagination__list-item">
+<!---->    </div>
+  </div>
+
+    </div>
+  
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+    
+  <footer class="au-c-main-footer">
+    <div class="au-c-main-footer__brand">
+      
+      <div class="au-c-brand au-c-brand--tagline">
+        <div class="au-c-brand__logo">
+          <svg role="img" id="ember7296-leeuw" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 19.61 31.05" aria-labelledby="ember7296-logoVlaanderen" aria-hidden="true">
+            <title id="ember7296-logoVlaanderen">Logo Vlaanderen</title>
+            <path id="ember7296-Logo_Vlaanderen" data-name="Logo Vlaanderen" d="M19.61,16c-1.08-.82-1.59,0-2.27,0s-1.12-1-1.56-.75c-0.85.43,0.34,2,.86,2.27a12.51,12.51,0,0,0,1.18.59,1.72,1.72,0,0,1,1,1.55,3,3,0,0,1,0,.75c-0.31,1.32-2.64,2.52-4,1.61a3,3,0,0,1-1.4-2c-0.36-1.73-1.62-3-2-4.7-0.25-1-.43-2.12-0.7-3.15S10.17,10,9.94,9A27.44,27.44,0,0,0,9,5.92C7.71,2.61,7.14,2.85,7.14,2.85s0.46,0.92,2.15,9A47.8,47.8,0,0,0,10.42,17c0.16,0.42.44,1.32,0.62,1.72,0.54,1.16,2,2.92,2.05,4.51,0.05,0.92.16,1.68,0.18,2.37a7.37,7.37,0,0,0,.24,1.4c0.35,1,3.14,4.09,6.1,4.09V28.68a10.88,10.88,0,0,1-5.79-1.82,6.37,6.37,0,0,1,.35-1.7,2.78,2.78,0,0,1,2.39-1.94,17.91,17.91,0,0,1,3,.31V16ZM6.82,7.36c-0.11,1.77-2.87,4.2-3.73,5.75A11.43,11.43,0,0,0,2,15.95a7.53,7.53,0,0,0,.62,4.67c0.91,2.18-.12,3,0.59,2.54,0.88-.72.75-2.39,0.68-3.43a14.77,14.77,0,0,1,0-2.82A13.29,13.29,0,0,1,6.3,11.58a4.84,4.84,0,0,0,.52-4.22m0.56,5s0.29,1.4-1,5c-3.26,9.45,3,10.34,4.74,12.56,0,0,.69-1-2.14-4-1-1.12-2-3.6-1.15-7.15,1.17-5.13-.5-6.39-0.5-6.39M1.21,6.2A4.53,4.53,0,0,1,1,4.7C1.2,2.48,3.23,1.58,3.73,1.25A2.7,2.7,0,0,0,4.76,0,3,3,0,0,1,3.55,3.67,6.06,6.06,0,0,0,1.21,6.2M6.32,4.05c0.11,0.23,1,1.45-2.48,4.27s-2.36,4.84-2.36,4.84-3.66-2,.56-5.53S5.39,3.43,5.39,3.43a1.05,1.05,0,0,1,.93.63m4.46,1.08c0.59,0.08,1,1.92,2.35,2.32,1,0.29,2.08.13,2.32,0.74a0.52,0.52,0,0,0,.37.92C16.21,8,16.4,3.88,10.79,5.14ZM12.64,6c0-.13.12,0,0.27-0.12a1.66,1.66,0,0,1,.59-0.48,1,1,0,0,1,.62,0c0.12,0,0,.33,0,0.4s-0.74-.09-0.74.32c0,0.67.91,0,1.38,0,0.23,1.64-2.48,1.19-2.08-.16h0Z"></path>
+          </svg>
+        </div>
+        <p class="au-c-brand__logotype">
+          <span class="au-c-brand__main">Vlaanderen</span>
+            <span class="au-c-brand__tagline">verbeelding werkt</span>
+        </p>
+      </div>
+  
+    </div>
+    <div class="au-c-main-footer__content">
+      
+      
+      <h3 class="au-c-heading au-c-heading--4">
+        
+        De Centrale Vindplaats is een officiële website van de Vlaamse overheid
+      
+      </h3>
+  
+      
+    <div class="au-c-content au-c-content--small">
+      
+        <p>Uitgegeven door <a class="au-c-link" href="https://www.vlaanderen.be/organisaties/administratieve-diensten-van-de-vlaamse-overheid/beleidsdomein-kanselarij-en-bestuur/agentschap-binnenlands-bestuur">Agentschap Binnenlands Bestuur</a></p>
+        <ul class="au-c-list-horizontal">
+           <li class="au-c-list-horizontal__item">
+            <a id="ember7297" class="ember-view au-c-link au-c-link--secondary
+        
+        
+        " href="/legaal/disclaimer">
+<!---->        Disclaimer
+<!---->    </a>
+          </li>
+          <li class="au-c-list-horizontal__item">
+            <a id="ember7298" class="ember-view au-c-link au-c-link--secondary
+        
+        
+        " href="/legaal/cookieverklaring">
+<!---->        Cookieverklaring
+<!---->    </a>
+          </li>
+          <li class="au-c-list-horizontal__item">
+            <a id="ember7299" class="ember-view au-c-link au-c-link--secondary
+        
+        
+        " href="/legaal/toegankelijkheidsverklaring">
+<!---->        Toegankelijkheid
+<!---->    </a>
+          </li>
+        </ul>
+      
+    </div>
+  
+    
+    </div>
+  </footer>
+
+  </div>
+</main><script type="x/boundary" id="fastboot-body-end"></script>
+
+    <script src="/assets/vendor-4d923569ae36ed41bb48aa4f214fd525.js" integrity="sha256-ecwkGeihIeZwn5J80+8ZrOb15ZVHU0tFlrYCtgnMi+o= sha512-umqwOJYx8S8ZkGU0gTrZ8Z/b9jV+Ojpe/gRhokwudI2t9tMZXJH3Werll4w6QvzQgSP3hnj+m/ElzODbpuYfsA==" ></script>
+<script src="/assets/chunk.524.6029f97f8926b1478521.js" integrity="sha256-asLMqr541qu1ijzww2+IjcdQNKKGM7gzuFgcUXBguRQ= sha512-9oEC3QKyKTCnstNEFy1K3dHwc0a0KtMAJKaGtxGSFzC4FrY1BHQTFJjoGA9AyO5qtIa1EhjWYNHhBoUHAf52Cg==" ></script>
+    <script src="/assets/frontend-centrale-vindplaats-f14c33f31f231672c511b661eb1f8d77.js" integrity="sha256-42t4GZ2i28wljPgPAJeb7ufCS+gl8gNpphtYGGpzjsc= sha512-cx8BxodPHzw8PulGmbvJLgc2Yfq761vf3sbzzZCIzB2Mx7BPTgJOSGtFmI8/qvZgSAMy/up42N36tlUTtVjBDA==" ></script>
+
+    
+  </body>
+</html>
