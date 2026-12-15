@@ -14,6 +14,7 @@ import {
   BESLUITEN_LINK2,
   BESLUITEN_LINK3,
   BESLUITEN_LINK4,
+  BESLUITEN_LINK5,
   NOTULEN_LINK,
   NOTULEN_LINK_2,
   NOTULEN_LINK_4,
@@ -335,8 +336,7 @@ describe('As a vendor, I want to see a good example when something is not valid'
     'demonstrate enriched validation result',
     async () => {
       // Laatste college zitting Sint-Lievens-Houtem
-      const publicationLink =
-        'https://lblod.sint-lievens-houtem.be/LBLODWeb/Home/Overzicht/9522f42bdd7b46b3d5341b3cf196c9b6c981703022796b7af6e29746193bbf52/GetPublication?filename=BesluitenLijst_College_11-04-2024.html';
+      const publicationLink = BESLUITEN_LINK5;
       const proxy = '';
 
       const publication: Bindings[] = await fetchDocument(publicationLink, proxy);

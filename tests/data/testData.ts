@@ -4,6 +4,8 @@ export const BESLUITEN_LINK2: string =
     'https://publicatie.gelinkt-notuleren.vlaanderen.be/Essen/Gemeente/zittingen/a3c147f0-905f-11ee-ae1d-77c537c8924c/besluitenlijst';
 export const BESLUITEN_LINK3: string = 'https://raadpleeg-aalter.onlinesmartcities.be/zittingen/23.1221.5932.2362/besluitenlijst';
 export const BESLUITEN_LINK4: string = 'https://lblod.erpe-mere.be/LBLODWeb/Home/Overzicht/96b9b4aaca5d3d29cde6a1c2a8e2860348f1a3124afc281c7c079cc98e8a5050/GetPublication?filename=BesluitenLijst_OCMW%20raad_24-09-2024.html';
+export const BESLUITEN_LINK5: string =
+  'https://lblod.sint-lievens-houtem.be/LBLODWeb/Home/Overzicht/9522f42bdd7b46b3d5341b3cf196c9b6c981703022796b7af6e29746193bbf52/GetPublication?filename=BesluitenLijst_College_11-04-2024.html';
 export const AGENDA_LINK: string =
   'https://machelen-echo.cipalschaubroeck.be/raadpleegomgeving/zittingen/99315f2f-9aed-410a-9872-aeda8a6a9b11/agenda';
 export const AGENDA_LINK_2: string = 'https://boortmeerbeek.meetingburger.net/gr/87efd49b-d951-4f1f-b723-a732642f3dcd/agenda';
